@@ -1,22 +1,23 @@
-import Button from './Button'
+// Alternating tilts, matching the hand-placed look of the mockup.
+const tilts = ['rotate-[4deg]', '-rotate-[2deg]', 'rotate-[3.5deg]', '-rotate-[2.5deg]']
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, index = 0 }) {
+  const tilt = tilts[index % tilts.length]
+
   return (
-    <div className="border border-grey rounded-[10px] m-[5px] bg-white text-left text-black font-sans p-[15px] max-w-[300px] hover:border-green">
-      <a target="_blank" rel="noreferrer" href={project.href} className="no-underline text-black font-sans">
-        <img src={project.image} alt={project.title} className="w-full h-auto rounded-[10px]" />
-      </a>
-      <div className="pt-[15px] px-[15px] font-extrabold">{project.title}</div>
-      <div className="px-[15px] pt-[2px] font-semibold">{project.year}</div>
-      <div className="px-[15px] py-[5px] text-grey leading-normal">{project.desc}</div>
-      {project.icons.map((iconClass) => (
-        <i key={iconClass} className={`${iconClass} text-[2rem] m-4 transition-all duration-300 text-black`} />
-      ))}
-      {project.tags.map((tag) => (
-        <Button key={tag} variant="green">
-          {tag}
-        </Button>
-      ))}
-    </div>
+    <a
+      href={project.href}
+      target="_blank"
+      rel="noreferrer"
+      title={project.title}
+      className={`group block aspect-[16/10] w-full overflow-hidden border-2 border-[#9a9a9a] bg-[#e3e0d6] ${tilt} transition-transform duration-300 hover:rotate-0 hover:scale-105 hover:border-green`}
+    >
+      {project.image ? (
+        <img src={project.image} alt={project.title} className="h-full w-full object-cover" />
+      ) : (
+        // Empty placeholder until a thumbnail is added.
+        <span className="sr-only">{project.title}</span>
+      )}
+    </a>
   )
 }

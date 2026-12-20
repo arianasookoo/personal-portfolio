@@ -1,37 +1,20 @@
-import { useState } from 'react'
-import { filters, projects } from '../data/projects'
+import { projects } from '../data/projects'
 import ProjectCard from './ProjectCard'
 
-export default function Projects() {
-  const [activeCategory, setActiveCategory] = useState(null)
+// Some projects appear under more than one category; show each once.
+const uniqueProjects = projects.filter(
+  (project, i) => projects.findIndex((p) => p.title === project.title) === i,
+)
 
-  const visibleProjects = projects.filter((project) => project.category === activeCategory)
-
+export default function Projects({ title = '/ projects', items = uniqueProjects }) {
   return (
     <>
-      <div className="mx-auto">
-        <h2 className="font-display font-normal text-5xl mb-4">/ projects</h2>
-        <div className="flex w-full my-4 mr-16 items-center text-grey text-base justify-between cursor-pointer transition-colors duration-500">
-          {filters.map((filter) => (
-            <span key={filter.category}>
-              <h3
-                onClick={() => setActiveCategory(filter.category)}
-                className={`hover:text-green ${activeCategory === filter.category ? 'text-green' : ''}`}
-              >
-                {filter.label}
-              </h3>
-            </span>
-          ))}
-        </div>
+      <h2 className="font-display font-normal text-5xl mb-12 ml-[8%]">{title}</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 px-2">
+        {items.map((project, i) => (
+          <ProjectCard key={project.title} project={project} index={i} />
+        ))}
       </div>
-
-      {activeCategory && (
-        <div className="flex flex-wrap justify-evenly w-full">
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.title + project.category} project={project} />
-          ))}
-        </div>
-      )}
     </>
   )
 }

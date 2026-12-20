@@ -2,6 +2,7 @@ const navLinks = [
   { href: '#hero-section', label: 'home' },
   { href: '#about-section', label: 'about' },
   { href: '#project-section', label: 'projects' },
+  { href: '#design-section', label: 'design' },
   { href: '#connect-projects', label: 'connect' },
 ]
 
